@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shravani Lingayat | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #08070d;
+    --surface: #11101a;
+    --surface2: #171522;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --text: #f5f1fa;
+    --muted: #aaa3b8;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1120px, 88%);
+    margin: auto;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #c084fc, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section {
+    padding: 105px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading span {
+    color: var(--pink);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,7,13,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--pink);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 26px;
+    background: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 75px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #7928ca;
+    filter: blur(180px);
+    opacity: .19;
+    right: -150px;
+    top: 100px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: #ec4899;
+    filter: blur(170px);
+    opacity: .12;
+    left: -150px;
+    bottom: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    animation: slideUp 1s ease;
+}
+
+.hello {
+    color: var(--pink);
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(43px, 8vw, 78px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 620px;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: linear-gradient(100deg, var(--purple), var(--pink));
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(168,85,247,.2);
+}
+
+.social-links {
+    display: flex;
+    gap: 22px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.social-links a:hover {
+    color: var(--pink);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-card {
+    background: linear-gradient(145deg, #191426, #100e18);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.about-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 22px;
+    font-size: 22px;
+}
+
+.fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.fact:last-child {
+    border: none;
+}
+
+.fact span:first-child {
+    color: var(--muted);
+}
+
+/* EDUCATION */
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 2px solid rgba(168,85,247,.4);
+    padding-left: 35px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -44px;
+    top: 30px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 15px var(--pink);
+}
+
+.timeline-item h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.timeline-item h4 {
+    color: #c084fc;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.year {
+    color: var(--pink);
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 25px 15px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    background: var(--surface2);
+}
+
+.skill-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(236,72,153,.6);
+}
+
+.project-visual {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(168,85,247,.35), transparent 40%),
+        linear-gradient(135deg, #211532, #15101f);
+}
+
+.project-visual .symbol {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #e9b8ff;
+    text-shadow: 0 0 30px rgba(168,85,247,.5);
+}
+
+.project-info {
+    padding: 27px;
+}
+
+.project-info h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.tags span {
+    font-size: 11px;
+    color: #d8b4fe;
+    background: rgba(168,85,247,.12);
+    padding: 7px 11px;
+    border-radius: 5px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.experience-card h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.experience-card h4 {
+    color: var(--pink);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.experience-card ul {
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.achievement {
+    padding: 25px;
+    border-radius: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.achievement:hover {
+    border-color: var(--purple);
+    transform: translateY(-5px);
+}
+
+.achievement h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.achievement p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ACTIVITIES */
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.activity {
+    background: var(--surface);
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    padding: 50px 30px;
+    background: linear-gradient(145deg, #1b1328, #100e18);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.contact-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.contact-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.contact-details a:hover {
+    color: var(--pink);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: #100e18;
+        padding: 15px 6%;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links li {
+        padding: 13px 0;
+    }
+
+    .projects-grid,
+    .achievement-grid,
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+}
+
+@media(max-width: 420px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .skill-card {
+        padding: 20px 8px;
+    }
+
+    .contact-box h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a href="#home" class="logo">S<span>.</span>L</a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hello">HELLO, WORLD! I'M</div>
+
+            <h1>Shravani <span class="gradient-text">Lingayat</span></h1>
+
+            <h2>I'm a <span class="gradient-text" id="typing"></span></h2>
+
+            <p>
+                An Information Technology engineering student passionate about
+                technology, creativity and problem-solving. I enjoy building
+                meaningful digital solutions and exploring the possibilities
+                of software development and artificial intelligence.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+                <a href="#contact" class="btn btn-outline">Let's Connect</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/ShravaniLingayat06" target="_blank">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/shravanilingayat" target="_blank">LinkedIn ↗</a>
+                <a href="mailto:smlingayat1216@gmail.com">Email ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span>GET TO KNOW ME</span>
+            <h2>About <span class="gradient-text">Me</span></h2>
+            <p>A little introduction about who I am and what I do.</p>
+        </div>
+
+        <div class="about-grid reveal">
+            <div class="about-text">
+                <p>
+                    I'm currently pursuing a Bachelor of Engineering in
+                    Information Technology at MCT Rajiv Gandhi Institute
+                    of Technology, Mumbai.
+                </p>
+
+                <p>
+                    My journey in technology began with a Diploma in
+                    Computer Engineering, where I developed an interest
+                    in programming, application development and solving
+                    real-world problems.
+                </p>
+
+                <p>
+                    I have worked on Android applications, explored
+                    machine learning and gained practical exposure to
+                    Python, Kotlin and Firebase. I also enjoy teamwork,
+                    communication, event management and creative activities.
+                </p>
+
+                <p>
+                    I believe in continuous learning, taking initiative
+                    and turning ideas into useful solutions.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Quick Facts</h3>
+
+                <div class="fact">
+                    <span>Degree</span>
+                    <strong>B.E. IT</strong>
+                </div>
+
+                <div class="fact">
+                    <span>College</span>
+                    <strong>RGIT, Mumbai</strong>
+                </div>
+
+                <div class="fact">
+                    <span>CGPA</span>
+                    <strong>9.5 / 10</strong>
+                </div>
+
+                <div class="fact">
+                    <span>Diploma</span>
+                    <strong>91.60%</strong>
+                </div>
+
+                <div class="fact">
+                    <span>Location</span>
+                    <strong>Mumbai, India</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section class="section" id="education">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span>MY ACADEMIC JOURNEY</span>
+            <h2>My <span class="gradient-text">Education</span></h2>
+        </div>
+
+        <div class="timeline reveal">
+
+            <div class="timeline-item">
+                <span class="year">2025 – Present</span>
+                <h3>Bachelor of Engineering – Information Technology</h3>
+                <h4>MCT Rajiv Gandhi Institute of Technology, Mumbai</h4>
+                <p>Current CGPA: 9.5 / 10</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="year">2022 – 2025</span>
+                <h3>Diploma in Computer Engineering</h3>
+                <h4>Bhausaheb Vartak Polytechnic, Vasai</h4>
+                <p>Percentage: 91.60%</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="year">SSC</span>
+                <h3>Secondary School Certificate</h3>
+                <h4>Our Lady of Remedy High School, Kandivali</h4>
+                <p>Maharashtra State Board | 86%</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="section" id="skills">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span>WHAT I WORK WITH</span>
+            <h2>My <span class="gradient-text">Skills</span></h2>
+            <p>Technologies and tools I have explored and worked with.</p>
+        </div>
+
+        <div class="skills-grid reveal">
+            <div class="skill-card"><h3>Python</h3><p>Programming</p></div>
+            <div class="skill-card"><h3>Java</h3><p>Programming</p></div>
+            <div class="skill-card"><h3>C</h3><p>Programming</p></div>
+            <div class="skill-card"><h3>Kotlin</h3><p>Android Development</p></div>
+            <div class="skill-card"><h3>JavaScript</h3><p>Web Development</p></div>
+            <div class="skill-card"><h3>HTML & CSS</h3><p>Web Development</p></div>
+            <div class="skill-card"><h3>Machine Learning</h3><p>AI & ML</p></div>
+            <div class="skill-card"><h3>Power BI</h3><p>Data Visualization</p></div>
+            <div class="skill-card"><h3>Firebase</h3><p>Database & Authentication</p></div>
+            <div class="skill-card"><h3>Android Studio</h3><p>App Development</p></div>
+            <div class="skill-card"><h3>Git & GitHub</h3><p>Version Control</p></div>
+            <div class="skill-card"><h3>Figma</h3><p>UI/UX Design</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span>WHAT I'VE BUILT</span>
+            <h2>Featured <span class="gradient-text">Projects</span></h2>
+            <p>Some projects from my learning and development journey.</p>
+        </div>
+
+        <div class="projects-grid reveal">
+
+            <div class="project-card">
+                <div class="project-visual">
+                    <div class="symbol">FoodFlex.</div>
+                </div>
+
+                <div class="project-info">
+                    <h3>FoodFlex – Catering Management Application</h3>
+
+                    <p>
+                        An Android application designed to digitize
+                        catering operations. It helps manage menus,
+                        food items, customers, bookings and services.
+                        I contributed as Team Leader and Developer,
+                        coordinating tasks and application development.
+                    </p>
+
+                    <div class="tags">
+                        <span>Java</span>
+                        <span>Android Studio</span>
+                        <span>Firebase</span>
+                        <span>Figma</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-visual">
+                    <div class="symbol">ChatApp.</div>
+                </div>
+
+                <div class="project-info">
+                    <h3>ChatApp – Android Messaging Application</h3>
+
+                    <p>
+                        An Android messaging application developed
+                        using Kotlin. The project uses Firebase
+                        Authentication for user authentication
+                        and Firebase services for application data.
+                    </p>
+
+                    <div class="tags">
+                        <span>Kotlin</span>
+                        <span>Android</span>
+                        <span>Firebase</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="section" id="experience">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span>MY PROFESSIONAL JOURNEY</span>
+            <h2>Internship <span class="gradient-text">Experience</span></h2>
+        </div>
+
+        <div class="experience-card reveal">
+            <h3>Software Engineer Intern</h3>
+            <h4>Elite Forums | 6 Weeks</h4>
+
+            <ul>
+                <li>Developed Python Tkinter mini applications including a YouTube Video Downloader, Weather Notifier and Notepad.</li>
+                <li>Worked on a House Price Prediction machine learning project.</li>
+                <li>Developed an Android ChatApp using Kotlin and Firebase Authentication.</li>
+                <li>Presented technical projects and solutions.</li>
+                <li>Gained practical exposure to application development and programming concepts.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section class="section" id="achievements">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span>MILESTONES</span>
+            <h2>Achievements & <span class="gradient-text">Recognition</span></h2>
+        </div>
+
+        <div class="achievement-grid reveal">
+
+            <div class="achievement">
+                <h3>1st Place – Saavishkar 2026</h3>
+                <p>Recognition for the Annadata Sathi project.</p>
+            </div>
+
+            <div class="achievement">
+                <h3>Runner-up – Shark-A-Thon 2026</h3>
+                <p>Recognized for project innovation and teamwork.</p>
+            </div>
+
+            <div class="achievement">
+                <h3>Top Team – NEOFuture Hackathon 2026</h3>
+                <p>Selected among the top participating teams.</p>
+            </div>
+
+            <div class="achievement">
+                <h3>Shortlisted – TechTatva Hackathon 2026</h3>
+                <p>Shortlisted for the hackathon competition.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ACTIVITIES -->
+
+<section class="section" id="activities">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span>BEYOND TECHNOLOGY</span>
+            <h2>Activities & <span class="gradient-text">Interests</span></h2>
+        </div>
+
+        <div class="activities-grid reveal">
+            <div class="activity">Technical Team Member – ABIT Committee, IT Department, RGIT</div>
+            <div class="activity">Volunteer – Codeverse Hackathon</div>
+            <div class="activity">Volunteer – Blood Donation Camp</div>
+            <div class="activity">Anchoring & Event Management – College Cultural Events</div>
+            <div class="activity">Play & Poetry Writing</div>
+            <div class="activity">Drawing, Singing & Reading Books</div>
+        </div>
+
+        <div class="about-card reveal" style="margin-top:25px;">
+            <h3>Languages</h3>
+            <div class="tags">
+                <span>English</span>
+                <span>Hindi</span>
+                <span>Marathi</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+    <div class="container">
+        <div class="contact-box reveal">
+            <span class="gradient-text">LET'S CONNECT</span>
+
+            <h2>Have an idea? Let's <span class="gradient-text">talk!</span></h2>
+
+            <p>
+                I'm always interested in learning, collaborating
+                and exploring new opportunities. Feel free to
+                connect with me!
+            </p>
+
+            <a href="mailto:smlingayat1216@gmail.com" class="btn btn-primary">
+                Say Hello ↗
+            </a>
+
+            <div class="contact-details">
+                <a href="mailto:smlingayat1216@gmail.com">
+                    smlingayat1216@gmail.com
+                </a>
+
+                <a href="tel:+917709142794">
+                    +91 77091 42794
+                </a>
+            </div>
+
+            <div class="social-links" style="justify-content:center;">
+                <a href="https://github.com/ShravaniLingayat06" target="_blank">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/shravanilingayat" target="_blank">LinkedIn ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>Designed & Built with creativity by Shravani Lingayat</p>
+        <p style="margin-top:8px;">© 2026 All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+    menuBtn.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// TYPING ANIMATION
+
+const roles = [
+    "IT Engineering Student",
+    "Aspiring Software Developer",
+    "Technology Enthusiast",
+    "Creative Problem Solver"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+const typingElement = document.getElementById("typing");
+
+function typeEffect() {
+    const currentRole = roles[roleIndex];
+
+    if (deleting) {
+        charIndex--;
+    } else {
+        charIndex++;
+    }
+
+    typingElement.textContent = currentRole.substring(0, charIndex);
+
+    let speed = deleting ? 45 : 90;
+
+    if (!deleting && charIndex === currentRole.length) {
+        deleting = true;
+        speed = 1300;
+    } else if (deleting && charIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 400;
+    }
+
+    setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+// SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// ACTIVE NAVIGATION
+
+const sections = document.querySelectorAll("section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 130;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navItems.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
